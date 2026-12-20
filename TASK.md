@@ -368,8 +368,8 @@
 
 - [x] `tools/vdd/prodplay.mjs`：正式站兩帳號從大廳卡片進場、1440／390 同桌打到結算，三引擎，輸出截圖與 `report.json`（ACCEPTANCE P-5）
 - [x] 正式站前端與 main 建置雜湊比對一致
-- [ ] VDD 影片重錄（含 PR #13～#15 修正）
-- [ ] 大廳、結算畫面 1440／390 pixel-match 目標稿與對照
+- [x] VDD 影片重錄（含 PR #13～#15 修正）：12-21 重錄，驗收片 1:57、宣傳片 1:00（PR #16）
+- [x] 大廳、結算畫面 1440／390 pixel-match 目標稿與對照（PR #17 #18，`docs/ACCEPTANCE.md` U-8）
 
 
 ### Decision Log
