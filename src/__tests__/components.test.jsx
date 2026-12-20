@@ -71,9 +71,20 @@ describe('GameOver', () => {
     expect(screen.queryByText(/🎉/)).toBeNull();
   });
 
-  it('沒有勝者時顯示沒有勝者', () => {
+  it('只有勝者那列有皇冠與強調底色', () => {
+    const state = { winner: 'b', ...table([seat('a', { score: 3 }), seat('b', { score: 7 })]) };
+    render(<GameOver state={state} uid="a" onExit={vi.fn()} />);
+    const [first, second] = screen.getAllByRole('listitem');
+    expect(first.dataset.winner).toBe('true');
+    expect(first.querySelector('[data-testid="winner-crown"]')).toBeTruthy();
+    expect(second.dataset.winner).toBeUndefined();
+    expect(screen.getAllByTestId('winner-crown')).toHaveLength(1);
+  });
+
+  it('沒有勝者時顯示沒有勝者，也沒有皇冠', () => {
     render(<GameOver state={{ winner: null, players: {} }} onExit={vi.fn()} />);
     expect(screen.getByText('沒有勝者')).toBeTruthy();
+    expect(screen.queryByTestId('winner-crown')).toBeNull();
   });
 });
 

@@ -1,5 +1,5 @@
 {
-  "run": "mxfx1tv1",
+  "run": "mxw75wgu",
   "lobby": {
     "mode": "fake",
     "origin": "http://localhost:8798",
@@ -9,15 +9,15 @@
   "accounts": {
     "ming": {
       "name": "大廳阿明",
-      "email": "ming-mxfx1tv1@example.test"
+      "email": "ming-mxw75wgu@example.test"
     },
     "hua": {
       "name": "大廳小花",
-      "email": "hua-mxfx1tv1@example.test"
+      "email": "hua-mxw75wgu@example.test"
     },
     "mallory": {
       "name": "大廳試錯",
-      "email": "mallory-mxfx1tv1@example.test"
+      "email": "mallory-mxw75wgu@example.test"
     }
   },
   "checks": {
@@ -64,7 +64,7 @@
       }
     },
     "outOfTurnDraw": {
-      "uid": "lobby-a5de68cd-40c2-4fd9-bddd-3b97b044fee5",
+      "uid": "lobby-b2f5eb0f-6f81-42b8-a8cd-654d94bef646",
       "reply": {
         "type": "REPLY",
         "id": 2,
@@ -78,18 +78,13 @@
       "ok": false,
       "error": "你已在其他房間中，請先離開"
     },
-    "roundSummaryText": "第 1 輪結束・只剩一位玩家\n\n大廳阿明 獲得代幣\n\n開局蓋掉的牌：侍女\n\n×",
+    "roundSummaryText": "第 1 輪結束・只剩一位玩家\n\n大廳小花 獲得代幣\n\n開局蓋掉的牌：牧師\n\n×",
     "metrics": {
       "desktop": {
         "header": {
           "w": 1152,
           "h": 88,
           "font": 16
-        },
-        "turnPill": {
-          "w": 162,
-          "h": 52,
-          "font": 18
         },
         "statValue": {
           "w": 32,
@@ -141,11 +136,6 @@
           "h": 40,
           "font": 16
         },
-        "draw": {
-          "w": 160,
-          "h": 56,
-          "font": 24
-        },
         "removed": {
           "w": 848,
           "h": 28,
@@ -157,6 +147,11 @@
           "w": 358,
           "h": 144,
           "font": 16
+        },
+        "turnPill": {
+          "w": 202,
+          "h": 44,
+          "font": 20
         },
         "statValue": {
           "w": 32,
@@ -208,6 +203,11 @@
           "h": 44,
           "font": 16
         },
+        "draw": {
+          "w": 176,
+          "h": 56,
+          "font": 24
+        },
         "removed": {
           "w": 358,
           "h": 28,
@@ -215,8 +215,8 @@
         }
       }
     },
-    "actions": 118,
-    "finishedText": "遊戲結束\n\n大廳小花 贏得遊戲\n\n大廳小花\n7 枚代幣\n大廳阿明\n4 枚代幣\n再來一局\n返回大廳",
+    "actions": 84,
+    "finishedText": "遊戲結束\n\n大廳小花 贏得遊戲\n\n大廳小花\n7 枚代幣\n大廳阿明\n3 枚代幣\n再來一局\n返回大廳",
     "rematch": {
       "hostBackToWaiting": true,
       "guestBackToWaiting": true
@@ -253,22 +253,22 @@
       }
     ],
     "relogin": {
-      "uid": "lobby-c1152c0e-dd03-49fc-9416-c2ab4f9b2b22",
+      "uid": "lobby-6b1a9487-6d0f-4f0c-bd53-c4ed735d0f97",
       "name": "大廳阿明"
     },
     "storage": {
-      "file": "C:\\Users\\user\\orca\\workspaces\\board-game-love-letter\\kingfish\\node_modules\\.cache\\lobby-ui\\game-state\\v3\\do\\love-letter-LoveHub\\095dc2ca5ceb81bf1676b0ec36b647fd8aea47428aa41de17202339ed9923d35.sqlite",
+      "file": "C:\\Users\\user\\orca\\workspaces\\board-game-love-letter\\featherduster\\node_modules\\.cache\\lobby-ui\\game-state\\v3\\do\\love-letter-LoveHub\\095dc2ca5ceb81bf1676b0ec36b647fd8aea47428aa41de17202339ed9923d35.sqlite",
       "status": "waiting",
       "consumedTickets": 14,
       "players": [
         {
-          "id": "lobby-a5de68cd-40c2-4fd9-bddd-3b97b044fee5",
+          "id": "lobby-b2f5eb0f-6f81-42b8-a8cd-654d94bef646",
           "name": "大廳小花",
           "isHost": true
         }
       ]
     }
   },
-  "roomId": "room_1796808023655_g5frzgfef",
+  "roomId": "room_1797792489105_6vhlrccem",
   "pageErrors": []
 }
