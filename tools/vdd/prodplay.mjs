@@ -8,14 +8,14 @@
  * 輸出：<引擎>-*.png、report.json
  */
 import { chromium, firefox, webkit } from '@playwright/test';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { maskScript } from './mask.js';
+import {
+  enter, loadAccounts, playersFor, sleep,
+} from './prodSession.mjs';
 import { playToEnd } from '../../tests/lobby/table.js';
 
 const [OUT, ENGINES = 'chromium,firefox,webkit'] = process.argv.slice(2);
-const LOBBY = 'https://game.yanchen.app';
-const GAME = 'https://love.yanchen.app';
 const ENGINE = { chromium, firefox, webkit };
 const MID_GAME_ACTION = 12;
 
@@ -23,66 +23,8 @@ if (!OUT || !process.env.LIVE_ACCOUNTS_FILE) {
   console.error('用法：LIVE_ACCOUNTS_FILE=<accounts.json> node tools/vdd/prodplay.mjs <輸出資料夾> [引擎清單]');
   process.exit(2);
 }
-const accounts = JSON.parse(readFileSync(process.env.LIVE_ACCOUNTS_FILE, 'utf8'));
-const aliases = [[accounts.a.name, '玩家 A'], [accounts.b.name, '玩家 B']];
+const accounts = loadAccounts();
 mkdirSync(OUT, { recursive: true });
-const sleep = (ms) => new Promise((r) => { setTimeout(r, ms); });
-
-/** firefox 不支援 isMobile，手機只設尺寸與觸控 */
-function playersFor(engine) {
-  const mobile = engine === 'firefox' ? { hasTouch: true } : { isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
-  return [
-    { key: 'A', account: accounts.a, size: '1440', viewport: { width: 1440, height: 900 }, options: {} },
-    { key: 'B', account: accounts.b, size: '390', viewport: { width: 390, height: 844 }, options: mobile },
-  ];
-}
-
-function watchErrors(page, log) {
-  const origin = () => new URL(page.url()).host;
-  page.on('console', (m) => {
-    if (m.type() !== 'error') return;
-    const at = m.location();
-    log.consoleErrors.push(`[${origin()}] ${m.text().slice(0, 300)} @${at.url?.split('?')[0]}:${at.lineNumber}`);
-  });
-  page.on('pageerror', (e) => log.pageErrors.push(`[${origin()}] ${String(e).slice(0, 200)} ${e.stack?.slice(0, 400) ?? ''}`));
-  // 登入後換頁會取消大廳還在載的卡片圖（ERR_ABORTED／NS_BINDING_ABORTED／cancelled），分開記，不算失敗
-  page.on('requestfailed', (r) => {
-    const reason = r.failure()?.errorText ?? '';
-    const bucket = /ABORTED|cancelled/i.test(reason) ? log.abortedRequests : log.failedRequests;
-    bucket.push(`${reason} ${r.url().split('?')[0]}`);
-  });
-  page.on('response', (r) => { if (r.status() >= 400) log.failedRequests.push(`${r.status()} ${r.url().split('?')[0]}`); });
-}
-
-async function enter(browser, p) {
-  p.log = { consoleErrors: [], pageErrors: [], failedRequests: [], abortedRequests: [] };
-  p.context = await browser.newContext({ viewport: p.viewport, ...p.options, locale: 'zh-TW' });
-  await p.context.addInitScript(maskScript, { aliases });
-  const page = await p.context.newPage();
-  watchErrors(page, p.log);
-  await page.goto(`${LOBBY}/`);
-  await page.locator('a[href^="/login"]:visible').first().click();
-  const form = page.locator('#form-login');
-  await form.locator('input[name=email]').fill(p.account.email);
-  await form.locator('input[name=password]').fill(p.account.password);
-  await form.locator('button[type=submit]').click();
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'));
-  const popup = p.context.waitForEvent('page');
-  await page.locator(`a[href="${GAME}/"]:visible`).first().click();
-  p.game = await popup;
-  watchErrors(p.game, p.log);
-  p.game.on('dialog', (d) => d.accept().catch(() => {}));
-  const lobby = p.game.getByTestId('header-player-name');
-  // 上一輪若留在房間或對局裡，先離開回到大廳
-  const leave = p.game.getByRole('button', { name: /^(返回大廳|離開房間|離開遊戲)$/ });
-  await lobby.or(leave.first()).first().waitFor({ timeout: 30000 });
-  for (let i = 0; i < 5 && !(await lobby.isVisible()); i += 1) {
-    await leave.first().click({ timeout: 5000 }).catch(() => {});
-    await lobby.waitFor({ timeout: 5000 }).catch(() => {});
-  }
-  await lobby.waitFor({ timeout: 5000 });
-  await sleep(1200);
-}
 
 const pageState = (page) => page.evaluate(() => ({
   textLength: document.body.innerText.trim().length,
@@ -91,12 +33,12 @@ const pageState = (page) => page.evaluate(() => ({
 
 async function runEngine(engine) {
   const browser = await ENGINE[engine].launch();
-  const players = playersFor(engine);
+  const players = playersFor(engine, accounts);
   const [a, b] = players;
   const shot = (p, name) => p.game.screenshot({ path: join(OUT, `${engine}-${p.key}-${name}-${p.size}.png`) });
   const result = { engine, started: new Date().toISOString() };
   try {
-    await Promise.all(players.map((p) => enter(browser, p)));
+    await Promise.all(players.map((p) => enter(browser, p, accounts)));
     result.lobby = { A: await pageState(a.game), B: await pageState(b.game) };
     await Promise.all(players.map((p) => shot(p, 'lobby')));
 
