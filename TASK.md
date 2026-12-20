@@ -364,6 +364,13 @@
 - [x] 離線引擎兩人局改為移除 4 張（1 蓋 + 3 公開），與線上版、規則書一致（ENG-9）
 - [x] 大廳 e2e 共用的玩家操作抽到 `tests/lobby/players.js`
 
+## ✅ 正式站可玩性確認（2026-12-21）
+
+- [x] `tools/vdd/prodplay.mjs`：正式站兩帳號從大廳卡片進場、1440／390 同桌打到結算，三引擎，輸出截圖與 `report.json`（ACCEPTANCE P-5）
+- [x] 正式站前端與 main 建置雜湊比對一致
+- [ ] VDD 影片重錄（含 PR #13～#15 修正）
+- [ ] 大廳、結算畫面 1440／390 pixel-match 目標稿與對照
+
 
 ### Decision Log
 - 2025-11-16: Project initialized, PLANNING.md created
