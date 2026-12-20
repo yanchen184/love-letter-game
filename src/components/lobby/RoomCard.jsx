@@ -26,24 +26,24 @@ const RoomCard = ({ room, onJoin }) => {
   return (
     <motion.div
       whileHover={{ y: -4, boxShadow: "0 20px 25px -5px rgba(107, 70, 193, 0.2)" }}
-      className="bg-white/60 backdrop-blur rounded-2xl p-6 border border-royal-gold/30 shadow-card transition-all duration-300"
+      className="bg-white/60 backdrop-blur rounded-2xl p-4 sm:p-6 border border-royal-gold/30 shadow-card transition-all duration-300"
     >
       {/* Room Header */}
-      <div className="flex items-start justify-between mb-4">
+      <div className="flex items-start justify-between mb-2">
         <div className="flex-1">
-          <h3 className="font-display text-xl text-ink mb-1">{name}</h3>
-          {id && <p className="font-mono text-xs text-ink/60 mb-1">房號 {roomCode(id)}</p>}
+          <h3 className="font-display text-2xl sm:text-3xl text-ink mb-1">{name}</h3>
+          {id && <p className="font-body text-sm sm:text-lg text-ink/60 mb-1">房號 {roomCode(id)}</p>}
           <div className="flex items-center space-x-2">
             <div className="flex items-center space-x-1">
-              <svg className="w-4 h-4 text-royal-purple" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="w-5 h-5 text-royal-purple" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
               </svg>
-              <span className="font-body text-sm text-ink/70">
+              <span className="font-body text-base sm:text-lg text-ink/70">
                 {players}/{maxPlayers} 人
               </span>
             </div>
             <span className="text-ink/30">•</span>
-            <span className={`font-body text-sm ${getStatusColor()}`}>
+            <span className={`font-body text-base sm:text-lg ${getStatusColor()}`}>
               {getStatusText()}
             </span>
           </div>
@@ -51,7 +51,7 @@ const RoomCard = ({ room, onJoin }) => {
 
         {/* Room Status Badge */}
         <div className={`
-          px-3 py-1 rounded-full text-xs font-body
+          px-3 py-1 rounded-full text-sm font-body
           ${status === 'waiting'
             ? 'bg-green-100 text-green-700'
             : 'bg-yellow-100 text-yellow-700'
@@ -64,21 +64,21 @@ const RoomCard = ({ room, onJoin }) => {
       {/* Room Info */}
       <div className="space-y-2 mb-4">
         <div className="flex items-center space-x-2">
-          <svg className="w-4 h-4 text-royal-gold" fill="currentColor" viewBox="0 0 20 20">
+          <svg className="w-5 h-5 text-royal-gold" fill="currentColor" viewBox="0 0 20 20">
             <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
           </svg>
-          <span className="font-body text-sm text-ink/70">
+          <span className="font-body text-base sm:text-lg text-ink/70">
             房主: <span className="text-ink font-semibold">{hostName || host}</span>
           </span>
         </div>
 
         {/* Player Slots Visualization */}
-        <div className="flex space-x-1">
+        <div className="flex gap-2 sm:gap-2.5" data-testid="room-slots">
           {[...Array(maxPlayers)].map((_, idx) => (
             <div
               key={idx}
               className={`
-                w-10 h-10 rounded-lg flex items-center justify-center
+                w-11 h-11 sm:w-[52px] sm:h-[52px] rounded-lg flex items-center justify-center
                 ${idx < players
                   ? 'bg-gradient-to-br from-primary-400 to-primary-600 text-white'
                   : 'bg-royal-cream/50 text-ink/30 border border-dashed border-royal-gold/30'
@@ -107,7 +107,7 @@ const RoomCard = ({ room, onJoin }) => {
           disabled={!canJoin}
           onClick={onJoin}
           className={`
-            flex-1 py-3 px-4 rounded-lg font-display transition-all duration-300
+            flex-1 min-h-[48px] sm:min-h-[50px] px-4 rounded-lg font-display text-lg transition-all duration-300
             ${canJoin
               ? 'bg-gradient-to-r from-primary-500 to-royal-purple text-white shadow-lg hover:shadow-xl'
               : 'bg-gray-300 text-gray-500 cursor-not-allowed'
