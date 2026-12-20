@@ -28,8 +28,8 @@ const GameOver = ({
   return (
     <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/60 p-[18px]">
       <div role="dialog" aria-label="遊戲結束" className="w-full max-w-[534px] rounded-3xl bg-white/95 p-5 text-center shadow-2xl sm:p-7 sm:pb-8">
-        <h2 className="mb-2 font-display text-3xl leading-[1.2] text-royal-purple sm:text-5xl">遊戲結束</h2>
-        <p className="mb-4 font-display text-lg text-ink sm:mb-7 sm:text-2xl">{headline}</p>
+        <h2 className="mb-2 sm:mb-3 font-display text-3xl leading-[1.2] text-royal-purple sm:text-5xl">遊戲結束</h2>
+        <p className="mb-4 font-display text-lg text-ink sm:mb-10 sm:text-2xl">{headline}</p>
         <ul className="mb-5 space-y-2.5 sm:mb-8">
           {ranking.map((p) => {
             const isWinner = p.id === state.winner;
