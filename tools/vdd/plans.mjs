@@ -30,6 +30,8 @@ const logCaptions = (plays, from, to) => plays
   .filter((p) => p.t > from && p.t <= to && p.logLine)
   .map((p) => ({ t: p.t, text: p.logLine.replace(/^🎉\s*/, '') }));
 
+const recordedDate = (meta) => new Date(meta.started).toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' });
+
 export function acceptancePlan(meta) {
   const { step, rounds, plays, gamePage } = index(meta);
   const gameStart = Math.max(gamePage('A').start, gamePage('B').start);
@@ -48,7 +50,7 @@ export function acceptancePlan(meta) {
       lines: [
         { text: '情書 Love Letter', y: 360, size: 96 },
         { text: '正式環境驗收片：兩位玩家從大廳登入，打完一整場', y: 520, size: 48, color: '0xe6dcff' },
-        { text: 'game.yanchen.app → love.yanchen.app｜錄製 2026-12-08', y: 620, size: 36, color: '0xbfb3d9' },
+        { text: `game.yanchen.app → love.yanchen.app｜錄製 ${recordedDate(meta)}`, y: 620, size: 36, color: '0xbfb3d9' },
         { text: '帳號名稱以「玩家 A／玩家 B」遮蓋，email 與密碼欄位模糊處理', y: 690, size: 32, color: '0xbfb3d9' },
       ],
     },

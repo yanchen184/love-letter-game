@@ -73,6 +73,17 @@
 | P-2 | `npm run deploy:site` 部署 | wrangler 輸出版本 ID |
 | P-3 | 正式站用兩個既有帳號 round-trip 打一場、按再來一局 | Playwright 對 https://game.yanchen.app，截圖（不含密碼） |
 | P-4 | openspec strict validate 通過 | `npx -y @fission-ai/openspec@2.1.0 validate --specs --strict` |
+| P-5 | 從 game.yanchen.app 大廳卡片進入，桌機 1440 與手機 390 各一位玩家同桌打到結算，chromium、firefox、webkit 各一場；兩邊結算標題依視角正確、手機無水平捲動、console 錯誤與失敗請求為 0 | `LIVE_ACCOUNTS_FILE=<帳號檔> node tools/vdd/prodplay.mjs <輸出資料夾>`，輸出每引擎截圖與 `report.json` |
+
+2026-12-21 P-5 結果（正式站前端與 main 80b14fc 建置雜湊相同）：
+
+| 引擎 | 結果 | 動作數 | console 錯誤 |
+|------|------|--------|--------------|
+| chromium | 打到結算 | 84 | 0 |
+| firefox | 打到結算 | 96 | 21，全是大廳 webp 圖在登入跳頁時被中斷（大廳頁等 networkidle 再登入時為 0） |
+| webkit | 打到結算（另補 2 場：102、90 動作，0 錯誤） | 82 | 1：`Unhandled Promise Rejection: TypeError: Spread syntax requires ...iterable not be null or undefined`，來源頁未記到，之後 2 場整局與 4 次進場都未重現 |
+
+三、四人局正式站未跑（只有兩個驗收帳號），由本機 e2e `tests/lobby/multiplayer.ui.js` 涵蓋。
 
 ## 5. VDD 影片
 
